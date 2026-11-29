@@ -1,7 +1,7 @@
 "use client";
 import { useState, useEffect, useCallback } from "react";
-import Search from "./Search";
-import User from "./User";
+import Search from "./search";
+import User from "./user";
 import { logout } from "@/actions/auth";
 import { fetchUsers } from "@/actions/users";
 import { fetchConversations } from "@/actions/conversations";

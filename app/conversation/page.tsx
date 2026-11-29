@@ -1,5 +1,5 @@
 import MessageForm from "@/ui/MessageForm";
-import Messages from "@/ui/Messages";
+import Messages from "@/ui/messages";
 import Link from "next/link";
 import { getCurrentUserId, getUserById } from "@/actions/users";
 import SocketManager from "@/ui/SocketManager";
