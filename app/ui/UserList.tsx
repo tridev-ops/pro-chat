@@ -1,10 +1,10 @@
 "use client";
 import { useState, useEffect, useCallback } from "react";
-import Search from "./search";
-import User from "./user";
-import { logout } from "@/lib/actions";
-import { fetchUsers } from "@/routes/userFunction";
-import { fetchConversations } from "@/routes/conversationFunction";
+import Search from "./Search";
+import User from "./User";
+import { logout } from "@/actions/auth";
+import { fetchUsers } from "@/actions/users";
+import { fetchConversations } from "@/actions/conversations";
 
 export default function UserList({
     userId,

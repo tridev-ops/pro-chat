@@ -1,7 +1,7 @@
 'use server';
 
-import connectDB from "./db/db";
-import User from "./db/models/userModel";
+import connectDB from "@/lib/db/db";
+import User from "@/lib/db/models/userModel";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import { cookies } from "next/headers";

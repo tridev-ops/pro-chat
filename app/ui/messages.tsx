@@ -1,4 +1,4 @@
-import { fetchMessages } from "@/routes/messageFunction";
+import { fetchMessages } from "@/actions/messages";
 import MessagesClient, {
   type SerializableMessage,
 } from "@/ui/MessagesClient";

@@ -1,8 +1,6 @@
 import UserList from "@/ui/UserList";
-import { logout } from "@/lib/actions";
-import { fetchUsers, getUserById } from "@/routes/userFunction";
-import { fetchConversations } from "@/routes/conversationFunction";
-import { getCurrentUserId } from "@/routes/userFunction";
+import { fetchUsers, getCurrentUserId, getUserById } from "@/actions/users";
+import { fetchConversations } from "@/actions/conversations";
 import { redirect } from "next/navigation";
 import SocketManager from "@/ui/SocketManager";
 

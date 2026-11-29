@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import React from "react";
 import socket from "@/lib/socketClient";
-import Message from "./message";
+import Message from "./Message";
 import { getDate } from "@/lib/extractTimestamp";
 import { requestNotificationPermission, showDesktopNotification } from "@/notification/notifications"
 import { toast } from 'sonner';

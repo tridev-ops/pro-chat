@@ -2,7 +2,7 @@
 import { useState } from "react";
 import socket from "@/lib/socketClient";
 
-export default function Form({ conversationId, sender,receiverName }: { conversationId?: string, sender?: string ,receiverName?:string}) {
+export default function MessageForm({ conversationId, sender, receiverName }: { conversationId?: string; sender?: string; receiverName?: string }) {
     const [form, setForm] = useState({
         conversationId: conversationId || "",
         message: "",

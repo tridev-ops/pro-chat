@@ -2,7 +2,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { signup } from "@/lib/actions";
+import { signup } from "@/actions/auth";
 import emojis from "@/data/emoji.json";
 
 export default function SignUpForm() {

@@ -1,9 +1,8 @@
-import Form from "@/ui/form";
-import Messages from "@/ui/messages";
+import MessageForm from "@/ui/MessageForm";
+import Messages from "@/ui/Messages";
 import Link from "next/link";
-import { getCurrentUserId } from "@/routes/userFunction";
+import { getCurrentUserId, getUserById } from "@/actions/users";
 import SocketManager from "@/ui/SocketManager";
-import { getUserById } from "@/routes/userFunction";
 
 export default async function ConversationPage({
   searchParams,
@@ -32,7 +31,7 @@ export default async function ConversationPage({
         </div>
         <Messages conversationId={conversationId} currentUserId={currentUserId} />
         <div className="shrink-0">
-          <Form key={conversationId} conversationId={conversationId} sender={currentUserId} receiverName={receiverName}/>
+          <MessageForm key={conversationId} conversationId={conversationId} sender={currentUserId} receiverName={receiverName}/>
         </div>
       </div>
     </div>

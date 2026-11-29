@@ -71,7 +71,7 @@ app/
   conversation/     — Chat conversation page
   data/             — Emoji data
   lib/              — Auth, DB, models, helpers
-  routes/           — Server actions
+  actions/          — Server actions
   ui/               — React components
 server.ts           — Custom HTTP server (Next.js + Socket.io)
 server/socket/      — Socket.IO setup and message persistence

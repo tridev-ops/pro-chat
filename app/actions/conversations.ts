@@ -1,7 +1,7 @@
 "use server";
 import Conversation from "@/lib/db/models/conversationModel";
 import connectDB from "@/lib/db/db";
-import { getCurrentUserId } from "@/routes/userFunction";
+import { getCurrentUserId } from "@/actions/users";
 import { revalidatePath } from "next/cache";
 import { serializeData } from "@/lib/serialize";
 

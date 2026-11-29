@@ -2,7 +2,7 @@
 import connectDb from "@/lib/db/db";
 import Conversation from "@/lib/db/models/conversationModel";
 import Message from "@/lib/db/models/messageModel";
-import { ActionResponse } from "@/lib/actions";
+import { ActionResponse } from "@/actions/auth";
 import { revalidatePath } from "next/cache";
 import { serializeData } from "@/lib/serialize";
 
