@@ -23,7 +23,7 @@ export default function Search({ value, onChange }: { value: string; onChange: (
                 name="Search"
                 id="search"
                 placeholder="Search users and conversations..."
-                className="w-full pl-10 pr-4 py-2.5 outline-none border border-border bg-surface text-text-primary rounded-lg placeholder:text-text-secondary/60 focus:border-accent focus:ring-1 focus:ring-accent transition-all"
+                className="w-full pl-10 pr-4 py-2.5 outline-none border border-border bg-surface text-text-primary rounded-full placeholder:text-text-secondary/60 focus:border-accent focus:ring-1 focus:ring-accent transition-all"
             />
         </div>
     )

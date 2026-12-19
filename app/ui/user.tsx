@@ -38,7 +38,7 @@ export default function User({
             }
 
             if (id) {
-                const newUrl = `/conversation?conversationId=${id}&senderId=${currentUserId}&receiverName=${receiverName}&receiverEmoji=${encodeURIComponent(emoji || "")}`;
+                const newUrl = `/conversation?conversationId=${id}&senderId=${currentUserId}&receiverName=${receiverName}&receiverEmail=${email}&receiverEmoji=${encodeURIComponent(emoji || "")}&isOnline=${isOnline}`;
                 router.push(newUrl);
             }
         });
@@ -48,7 +48,7 @@ export default function User({
         <button
             onClick={handleClick}
             disabled={isPending}
-            className="bg-surface text-text-primary p-4 rounded-sm w-full border border-border text-left cursor-pointer transition-colors hover:bg-surface-hover disabled:opacity-50"
+            className="bg-surface-subtle text-text-primary p-4 rounded-sm w-full border border-border text-left cursor-pointer transition-colors hover:bg-surface-hover disabled:opacity-50"
         >
             <div className="flex items-center gap-3">
               <div className="relative">

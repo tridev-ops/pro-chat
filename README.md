@@ -4,19 +4,17 @@ Real-time chat application built with Next.js, MongoDB, and Socket.io.
 
 ## Tech Stack
 
-- **Next.js 16** (App Router)
-- **React 19**
+- **Next.js**
 - **TypeScript**
 - **MongoDB** + **Mongoose**
 - **Socket.io** — real-time messaging
-- **Tailwind CSS v4** — Slate & Indigo theme
+- **Tailwind CSS**
 
 ## Features
 
 - JWT-based auth (signup / login / logout)
 - One-on-one conversations
 - Real-time messaging via Socket.io
-- Emoji avatar picker
 - Online presence indicators
 - Slate & Indigo dark/light mode (system preference)
 - Search users and conversations
