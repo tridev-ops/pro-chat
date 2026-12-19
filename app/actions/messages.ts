@@ -6,7 +6,14 @@ import { ActionResponse } from "@/actions/auth";
 import { revalidatePath } from "next/cache";
 import { serializeData } from "@/lib/serialize";
 
-export async function fetchMessages(conversationId: string) {
+export type SerializableMessage = {
+  _id: string;
+  sender: string;
+  message: string;
+  createdAt: string;
+};
+
+export async function fetchMessages(conversationId: string): Promise<SerializableMessage[]> {
     await connectDb();
 
     try {
@@ -15,7 +22,7 @@ export async function fetchMessages(conversationId: string) {
             model: Message
         }).lean();
 
-        return serializeData(conversation ? conversation.messages : []);
+        return serializeData<SerializableMessage[]>(conversation ? conversation.messages : []);
     } catch (error) {
         console.error("Error fetching messages:", error);
         return [];

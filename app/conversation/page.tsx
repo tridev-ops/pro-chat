@@ -1,9 +1,16 @@
 import MessageForm from "@/ui/MessageForm";
 import Messages from "@/ui/messages";
 import Link from "next/link";
-import { getCurrentUserId, getUserById } from "@/actions/users";
+import {
+  fetchUsers,
+  getCurrentUserId,
+  getUserById,
+} from "@/actions/users";
+import { fetchMessages } from "@/actions/messages";
 import SocketManager from "@/ui/SocketManager";
 import EmojiAvatar from "@/ui/EmojiAvatar";
+import UserList from "@/ui/UserList";
+import { fetchConversations } from "@/actions/conversations";
 
 export default async function ConversationPage({
   searchParams,
@@ -24,19 +31,60 @@ export default async function ConversationPage({
 
   const currentUser = await getUserById(currentUserId);
   const socketDisplayName = currentUser?.name ?? currentUserId;
+  const [conversationsData, usersData] = await Promise.all([
+    fetchConversations(currentUserId),
+    fetchUsers(),
+  ]);
+
+  if (!conversationId) {
+    return (
+      <div className="flex h-screen overflow-hidden bg-surface-subtle">
+        <SocketManager
+          name={socketDisplayName}
+          userId={currentUserId}
+        />
+
+        <aside className="flex w-full md:w-64 shrink-0 flex-col border-r border-border bg-surface-subtle">
+          <UserList
+            userId={currentUserId}
+            conversations={conversationsData}
+            users={usersData}
+          />
+        </aside>
+
+        <main className="hidden md:flex flex-1 items-center justify-center bg-surface">
+          <p className="text-sm text-text-secondary">
+            Select a conversation to start chatting
+          </p>
+        </main>
+      </div>
+    );
+  }
+
+  const initialMessages =
+    await fetchMessages(conversationId);
 
   return (
-    <div className="flex flex-col h-screen bg-surface-subtle">
+    <div className="flex h-screen overflow-hidden bg-surface-subtle">
       <SocketManager
         name={socketDisplayName}
         userId={currentUserId ?? undefined}
       />
 
-      <div className="flex flex-1 flex-col min-h-0 bg-surface">
+      <aside className="hidden md:flex w-80 shrink-0 flex-col border-r border-border bg-surface-subtle">
+        <UserList
+          userId={currentUserId}
+          conversations={conversationsData}
+          users={usersData}
+          activeConversationId={conversationId}
+        />
+      </aside>
+
+      <main className="flex flex-1 flex-col min-w-0 min-h-0 bg-surface">
         <div className="shrink-0 flex items-center w-full h-14 bg-surface border-b-2 border-border">
           <Link
             href="/"
-            className="cursor-pointer px-4 text-text-secondary hover:text-text-primary transition-colors"
+            className="md:hidden cursor-pointer px-4 text-text-secondary hover:text-text-primary transition-colors"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -55,7 +103,7 @@ export default async function ConversationPage({
           </Link>
 
           <div className="relative">
-            <EmojiAvatar emoji={receiverEmoji || "😀"} size="text-2xl" />
+            <EmojiAvatar emoji={receiverEmoji || "😀"} size="text-2xl ml-4" />
             {isOnline && (
               <span className="absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-online border-2 border-surface rounded-full" />
             )}
@@ -76,12 +124,14 @@ export default async function ConversationPage({
             </p>
           </div>
 
-          <p className="ml-auto mr-4 text-xs text-text-secondary">
+          <p className="ml-auto mr-4 text-xs text-text-secondary font-monowwwwww">
             {receiverEmail || "user@prochat.app"}
           </p>
         </div>
 
         <Messages
+          key={conversationId ?? "none"}
+          initialMessages={initialMessages}
           conversationId={conversationId}
           currentUserId={currentUserId}
         />
@@ -93,7 +143,7 @@ export default async function ConversationPage({
             receiverName={receiverName}
           />
         </div>
-      </div>
+      </main>
     </div>
   );
 }

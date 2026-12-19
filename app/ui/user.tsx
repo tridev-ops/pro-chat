@@ -13,6 +13,7 @@ export default function User({
     currentUserId,
     receiverName,
     isOnline,
+    isActive,
 }: {
     name: string;
     email: string;
@@ -22,6 +23,7 @@ export default function User({
     currentUserId?: string;
     receiverName?: string;
     isOnline?: boolean;
+    isActive?: boolean;
 }) {
     const router = useRouter();
     const [isPending, startTransition] = useTransition();
@@ -48,7 +50,11 @@ export default function User({
         <button
             onClick={handleClick}
             disabled={isPending}
-            className="bg-surface-subtle text-text-primary p-4 rounded-sm w-full border border-border text-left cursor-pointer transition-colors hover:bg-surface-hover disabled:opacity-50"
+            className={`text-text-primary p-3 w-full border text-left cursor-pointer transition-colors disabled:opacity-50 ${
+              isActive
+                ? "bg-surface-hover border-border"
+                : "bg-surface-subtle border-transparent hover:bg-surface-hover"
+            }`}
         >
             <div className="flex items-center gap-3">
               <div className="relative">

@@ -11,10 +11,12 @@ export default function UserList({
   userId,
   conversations: initialConversations,
   users: initialUsers,
+  activeConversationId,
 }: {
   userId: string;
   conversations: any[];
   users: any[];
+  activeConversationId?: string;
 }) {
   const [query, setQuery] = useState("");
   const [conversations, setConversations] = useState(initialConversations);
@@ -124,6 +126,7 @@ export default function UserList({
                     currentUserId={userId}
                     receiverName={part.name}
                     isOnline={onlineUsers.has(part._id.toString())}
+                    isActive={conv._id.toString() === activeConversationId}
                   />
                 )),
             )

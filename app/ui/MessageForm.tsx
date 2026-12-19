@@ -44,8 +44,8 @@ export default function MessageForm({ conversationId, sender, receiverName }: { 
     }
 
     return (
-        <form onSubmit={handleSubmit} className="flex py-4 justify-center w-full bg-surface border-t-2 border-border">
-            <input type="text" name="message" onChange={handleChange} value={form.message} className="flex-1 border border-border py-3 px-4 bg-surface text-text-primary rounded-full max-w-200 focus-within:outline-none focus-within:ring-2 focus-within:ring-accent focus-within:ring-offset-2 focus-within:ring-offset-surface"
+        <form onSubmit={handleSubmit} className="flex py-4 px-12 sm:px-8 justify-center bg-surface border-t-2 border-border">
+            <input type="text" name="message" onChange={handleChange} value={form.message} className="flex-1 border border-border py-3 px-4 bg-surface text-text-primary rounded-full focus-within:outline-none focus-within:ring-2 focus-within:ring-accent focus-within:ring-offset-2 focus-within:ring-offset-surface"
                 placeholder="Enter your message..."
             />
             <button type="submit" className="flex justify-center items-center bg-accent hover:bg-accent-hover text-surface p-4 mx-2 rounded-full transition-colors" title="Send">
