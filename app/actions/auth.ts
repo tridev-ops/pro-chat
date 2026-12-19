@@ -13,7 +13,14 @@ export type ActionResponse = {
   error?: string;
 };
 
-export async function signup(form: any): Promise<ActionResponse> {
+export type formData = {
+  name?: string;
+  email: string;
+  password: string;
+  emoji?: string;
+}
+
+export async function signup(form: formData): Promise<ActionResponse> {
   const name = form.name as string;
   const email = form.email as string;
   const password = form.password as string;
@@ -59,7 +66,7 @@ export async function signup(form: any): Promise<ActionResponse> {
   return { success: true, message: "Signup successful" };
 }
 
-export async function login(form: any): Promise<ActionResponse> {
+export async function login(form: { email: string; password: string }): Promise<ActionResponse> {
   const email = form.email as string;
   const password = form.password as string;
 

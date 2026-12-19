@@ -1,4 +1,4 @@
-# ProChat (frontend)
+# ProChat
 
 Real-time chat application built with Next.js, MongoDB, and Socket.io.
 

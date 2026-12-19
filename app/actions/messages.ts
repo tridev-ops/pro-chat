@@ -22,10 +22,10 @@ export async function fetchMessages(conversationId: string) {
     }
 }
 
-export async function sendMessage(form: any): Promise<ActionResponse> {
-  const conversationId = form.conversationId as string;
-  const messageText = form.message as string;
-  const senderId = form.sender as string;
+export async function sendMessage(form: {conversationId: string; message: string; sender: string}): Promise<ActionResponse> {
+  const conversationId = form.conversationId;
+  const messageText = form.message;
+  const senderId = form.sender;
 
   if (!conversationId || !messageText || !senderId) {
     return { success: false, error: "All fields are required" };

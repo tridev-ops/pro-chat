@@ -1,5 +1,5 @@
 "use client";
-import { useState, useTransition } from "react";
+import { useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { createConversation } from "@/actions/conversations";
 import EmojiAvatar from "@/ui/EmojiAvatar";
@@ -25,7 +25,6 @@ export default function User({
 }) {
     const router = useRouter();
     const [isPending, startTransition] = useTransition();
-    const [error, setError] = useState("");
 
     const handleClick = () => {
         startTransition(async () => {
@@ -35,9 +34,6 @@ export default function User({
                 const newId = await createConversation(userId);
                 if (newId) {
                     id = newId;
-                } else {
-                    setError("Failed to start conversation");
-                    return;
                 }
             }
 
