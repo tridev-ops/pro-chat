@@ -14,10 +14,27 @@ Real-time chat application built with Next.js, MongoDB, and Socket.io.
 
 - JWT-based auth (signup / login / logout)
 - One-on-one conversations
-- Real-time messaging via Socket.io
+- Real-time messaging via Socket.IO
+- Optimistic message delivery in the active conversation
+- Typing indicators for active chats
+- Context-aware notifications:
+  - Active-conversation messages append directly to the chat
+  - Inactive messages show toast and desktop notifications
 - Online presence indicators
+- Emoji selection for user profiles
+- Recent conversations and live user search
 - Slate & Indigo dark/light mode (system preference)
 - Search users and conversations
+- MongoDB-backed message persistence
+
+## Recent Updates
+
+- Added live typing indicators with automatic inactivity timeout
+- Added real-time delivery of incoming messages to the currently open conversation
+- Prevented duplicate notifications while viewing the conversation receiving a message
+- Added toast and browser desktop notifications for inactive conversations
+- Added active-conversation and online-presence state to the conversation sidebar
+- Added optimistic message rendering before Socket.IO/database processing finishes
 
 ![Login page](/screenshots/login.png)
 
@@ -41,6 +58,7 @@ JWT_SECRET=your_jwt_secret
 HOST=localhost
 PORT=3000
 NEXT_PUBLIC_SOCKET_SERVER_URL=http://localhost:3000
+CORS_ORIGIN=http://localhost:3000
 ```
 
 3. Start the dev server:
