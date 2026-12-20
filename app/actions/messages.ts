@@ -34,10 +34,6 @@ export async function sendMessage(form: {conversationId: string; message: string
   const messageText = form.message;
   const senderId = form.sender;
 
-  if (!conversationId || !messageText || !senderId) {
-    return { success: false, error: "All fields are required" };
-  }
-
   await connectDb();
 
   try {

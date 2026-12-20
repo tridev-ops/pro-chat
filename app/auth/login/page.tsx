@@ -43,7 +43,7 @@ export default function LoginForm() {
   };
 
   return (
-    <div className="h-screen flex flex-col flex-1 p-12 items-center justify-center text-text-primary font-sans">
+    <div className="h-screen flex flex-col flex-1 py-12 p-4 items-center justify-center text-text-primary font-sans">
       <Title />
 
       <form

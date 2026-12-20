@@ -18,7 +18,7 @@ export default async function UsersPage() {
 
   return (
     <div className="flex h-screen overflow-hidden bg-surface-subtle text-text-primary">
-      <aside className="flex w-full md:w-64 shrink-0 flex-col border-r border-border bg-surface-subtle">
+      <aside className="flex w-full md:w-80 shrink-0 flex-col border-r border-border bg-surface-subtle">
         <UserList
           userId={userId as string}
           conversations={conversationsData}

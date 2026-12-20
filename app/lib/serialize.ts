@@ -8,6 +8,10 @@ export function serializeData<T>(data: any): T {
     return data;
   }
 
+  if (data instanceof Date) {
+    return data.toISOString() as T;
+  }
+
   if (Array.isArray(data)) {
     return data.map((item) => serializeData(item)) as T;
   }

@@ -8,7 +8,7 @@ import {
 } from "@/actions/users";
 import { fetchMessages } from "@/actions/messages";
 import SocketManager from "@/ui/SocketManager";
-import EmojiAvatar from "@/ui/EmojiAvatar";
+import ConversationIdentity from "@/ui/ConversationIdentity";
 import UserList from "@/ui/UserList";
 import { fetchConversations } from "@/actions/conversations";
 
@@ -20,10 +20,9 @@ export default async function ConversationPage({
     receiverName?: string;
     receiverEmoji?: string;
     receiverEmail?: string;
-    isOnline?: boolean;
   }>;
 }) {
-  const { conversationId, receiverName, receiverEmoji, receiverEmail, isOnline } =
+  const { conversationId, receiverName, receiverEmoji, receiverEmail } =
     await searchParams;
 
   const currentUserId = await getCurrentUserId();
@@ -63,6 +62,19 @@ export default async function ConversationPage({
 
   const initialMessages =
     await fetchMessages(conversationId);
+  const activeConversation: {
+    _id: unknown;
+    participants: { _id: unknown }[];
+  } | undefined = conversationsData.find(
+    (conversation: {
+      _id: unknown;
+      participants: { _id: unknown }[];
+    }) => String(conversation._id) === conversationId,
+  );
+  const receiver = activeConversation?.participants.find(
+    (participant) => String(participant._id) !== currentUserId,
+  );
+  const receiverId = receiver ? String(receiver._id) : undefined;
 
   return (
     <div className="flex h-screen overflow-hidden bg-surface-subtle">
@@ -102,27 +114,11 @@ export default async function ConversationPage({
             </svg>
           </Link>
 
-          <div className="relative">
-            <EmojiAvatar emoji={receiverEmoji || "😀"} size="text-2xl ml-4" />
-            {isOnline && (
-              <span className="absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-online border-2 border-surface rounded-full" />
-            )}
-          </div>
-
-          <div className="flex flex-col ml-4">
-            <h1 className="text-center text-lg font-semibold text-text-primary">
-              {receiverEmoji && (
-                <span className="mr-2">
-                  {decodeURIComponent(receiverEmoji)}
-                </span>
-              )}
-              {receiverName || "Conversation"}
-            </h1>
-
-            <p className="text-xs text-text-secondary">
-              {isOnline ? "Online" : "Offline"}
-            </p>
-          </div>
+          <ConversationIdentity
+            receiverId={receiverId}
+            receiverName={receiverName}
+            receiverEmoji={receiverEmoji}
+          />
 
           <p className="ml-auto mr-4 text-xs text-text-secondary font-monowwwwww">
             {receiverEmail || "user@prochat.app"}

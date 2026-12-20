@@ -40,7 +40,7 @@ export default function User({
             }
 
             if (id) {
-                const newUrl = `/conversation?conversationId=${id}&senderId=${currentUserId}&receiverName=${receiverName}&receiverEmail=${email}&receiverEmoji=${encodeURIComponent(emoji || "")}&isOnline=${isOnline}`;
+                const newUrl = `/conversation?conversationId=${id}&senderId=${currentUserId}&receiverName=${receiverName}&receiverEmail=${email}&receiverEmoji=${encodeURIComponent(emoji || "")}`;
                 router.push(newUrl);
             }
         });

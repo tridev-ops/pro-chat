@@ -46,7 +46,7 @@ export default function SignUpForm() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col flex-1 p-4 sm:p-12 items-center justify-center text-text-primary font-sans">
+    <div className="min-h-screen flex flex-col flex-1 p-4 sm:py-12 items-center justify-center text-text-primary font-sans">
       <Title />
 
       <form
