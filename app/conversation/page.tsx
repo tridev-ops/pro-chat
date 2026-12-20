@@ -62,19 +62,13 @@ export default async function ConversationPage({
 
   const initialMessages =
     await fetchMessages(conversationId);
-  const activeConversation: {
-    _id: unknown;
-    participants: { _id: unknown }[];
-  } | undefined = conversationsData.find(
-    (conversation: {
-      _id: unknown;
-      participants: { _id: unknown }[];
-    }) => String(conversation._id) === conversationId,
+  const activeConversation = conversationsData.find(
+    (conversation) => conversation._id === conversationId,
   );
   const receiver = activeConversation?.participants.find(
-    (participant) => String(participant._id) !== currentUserId,
+    (participant) => participant._id !== currentUserId,
   );
-  const receiverId = receiver ? String(receiver._id) : undefined;
+  const receiverId = receiver?._id;
 
   return (
     <div className="flex h-screen overflow-hidden bg-surface-subtle">

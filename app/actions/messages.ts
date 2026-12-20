@@ -4,25 +4,33 @@ import Conversation from "@/lib/db/models/conversationModel";
 import Message from "@/lib/db/models/messageModel";
 import { ActionResponse } from "@/actions/auth";
 import { revalidatePath } from "next/cache";
-import { serializeData } from "@/lib/serialize";
+import type { Types } from "mongoose";
+import type { SerializableMessage } from "@/lib/types";
 
-export type SerializableMessage = {
-  _id: string;
+type PopulatedMessage = {
+  _id: Types.ObjectId;
   sender: string;
   message: string;
-  createdAt: string;
+  createdAt: Date;
 };
 
 export async function fetchMessages(conversationId: string): Promise<SerializableMessage[]> {
     await connectDb();
 
     try {
-        const conversation = await Conversation.findById(conversationId).populate({
+        const conversation = await Conversation.findById(conversationId).populate<{
+            messages: PopulatedMessage[];
+        }>({
             path: 'messages',
             model: Message
         }).lean();
 
-        return serializeData<SerializableMessage[]>(conversation ? conversation.messages : []);
+        return (conversation?.messages ?? []).map((message) => ({
+            _id: message._id.toString(),
+            sender: message.sender,
+            message: message.message,
+            createdAt: message.createdAt.toISOString(),
+        }));
     } catch (error) {
         console.error("Error fetching messages:", error);
         return [];
@@ -42,7 +50,9 @@ export async function sendMessage(form: {conversationId: string; message: string
       return { success: false, error: "Conversation not found" };
     }
 
-    const receiverId = conversation.participants.find((p: string) => p !== senderId);
+    const receiverId = conversation.participants.find(
+      (participant) => participant.toString() !== senderId,
+    );
 
     if (!receiverId) {
       return { success: false, error: "Receiver not found" };
@@ -50,7 +60,7 @@ export async function sendMessage(form: {conversationId: string; message: string
 
     const newMessage = await Message.create({
       sender: senderId,
-      receiver: receiverId,
+      receiver: receiverId.toString(),
       message: messageText,
     });
 

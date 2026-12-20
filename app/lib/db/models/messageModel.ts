@@ -1,6 +1,12 @@
 import mongoose from 'mongoose';
 
-const MessageSchema = new mongoose.Schema({
+type MessageRecord = {
+    sender: string;
+    receiver: string;
+    message: string;
+};
+
+const MessageSchema = new mongoose.Schema<MessageRecord>({
     sender: {
         type: String,
         required: true,
@@ -18,6 +24,8 @@ const MessageSchema = new mongoose.Schema({
 }
 );
 
-const Message = mongoose.models.Message || mongoose.model('Message', MessageSchema);
+const Message = mongoose.models.Message
+    ? mongoose.model<MessageRecord>('Message')
+    : mongoose.model<MessageRecord>('Message', MessageSchema);
 
 export default Message;

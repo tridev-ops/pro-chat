@@ -3,7 +3,12 @@ import Conversation from "@/lib/db/models/conversationModel";
 import connectDB from "@/lib/db/db";
 import { getCurrentUserId } from "@/actions/users";
 import { revalidatePath } from "next/cache";
-import { serializeData } from "@/lib/serialize";
+import type { Types } from "mongoose";
+import type { ConversationSummary, UserSummary } from "@/lib/types";
+
+type PopulatedParticipant = Omit<UserSummary, "_id"> & {
+  _id: Types.ObjectId;
+};
 
 export async function createConversation(receiverId: string): Promise<string | null> {
   const senderId = await getCurrentUserId();
@@ -34,15 +39,28 @@ export async function createConversation(receiverId: string): Promise<string | n
   }
 }
 
-export async function fetchConversations(userId: string): Promise<any[]> {
+export async function fetchConversations(
+  userId: string,
+): Promise<ConversationSummary[]> {
   await connectDB();
 
   try {
     const conversations = await Conversation.find({
       participants: userId
-    }).populate('participants').lean();
+    }).populate<{ participants: PopulatedParticipant[] }>({
+      path: "participants",
+      select: "name email emoji",
+    }).lean();
 
-    return serializeData(conversations);
+    return conversations.map((conversation) => ({
+      _id: conversation._id.toString(),
+      participants: conversation.participants.map((participant) => ({
+        _id: participant._id.toString(),
+        name: participant.name,
+        email: participant.email,
+        emoji: participant.emoji,
+      })),
+    }));
   } catch (error) {
     console.error("Error fetching conversations:", error);
     return [];

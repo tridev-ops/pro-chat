@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useState, type ChangeEvent, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { login } from "@/actions/auth";
@@ -20,19 +20,19 @@ export default function LoginForm() {
     setShowPassword(!showPassword);
   };
 
-  const handleChange = (e: any) => {
-    setForm({
-      ...form,
-      [e.target.name]: e.target.value,
-    });
+  const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = e.currentTarget;
+    if (name === "email" || name === "password") {
+      setForm((current) => ({ ...current, [name]: value }));
+    }
   };
 
-  const handleSubmit = async (e: any) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setLoading(true);
     setError("");
     setSuccess("");
-    const res = await login(form as any);
+    const res = await login(form);
     setLoading(false);
     if (res.success) {
       setSuccess(res.message || "Login successful!");

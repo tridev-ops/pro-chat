@@ -6,6 +6,7 @@ import { logout } from "@/actions/auth";
 import { fetchUsers } from "@/actions/users";
 import { fetchConversations } from "@/actions/conversations";
 import Title from "./title";
+import type { ConversationSummary, UserSummary } from "@/lib/types";
 
 export default function UserList({
   userId,
@@ -14,13 +15,14 @@ export default function UserList({
   activeConversationId,
 }: {
   userId: string;
-  conversations: any[];
-  users: any[];
+  conversations: ConversationSummary[];
+  users: UserSummary[];
   activeConversationId?: string;
 }) {
   const [query, setQuery] = useState("");
-  const [conversations, setConversations] = useState(initialConversations);
-  const [users, setUsers] = useState(initialUsers);
+  const [conversations, setConversations] =
+    useState<ConversationSummary[]>(initialConversations);
+  const [users, setUsers] = useState<UserSummary[]>(initialUsers);
   const [onlineUsers, setOnlineUsers] = useState<Set<string>>(new Set());
 
   const refresh = useCallback(async () => {
@@ -48,24 +50,24 @@ export default function UserList({
   const q = query.toLowerCase();
 
   const conversationUserIds = new Set(
-    conversations.flatMap((conv: any) =>
-      conv.participants.map((p: any) => p._id.toString()),
+    conversations.flatMap((conversation) =>
+      conversation.participants.map((participant) => participant._id),
     ),
   );
 
-  const filteredConversations = conversations.filter((conv: any) =>
-    conv.participants.some(
-      (p: any) =>
-        p._id.toString() !== userId && p.name.toLowerCase().includes(q),
+  const filteredConversations = conversations.filter((conversation) =>
+    conversation.participants.some(
+      (participant) =>
+        participant._id !== userId && participant.name.toLowerCase().includes(q),
     ),
   );
 
   const filteredUsers = q
     ? users.filter(
-        (u: any) =>
-          u._id.toString() !== userId &&
-          !conversationUserIds.has(u._id.toString()) &&
-          u.name.toLowerCase().includes(q),
+        (user) =>
+          user._id !== userId &&
+          !conversationUserIds.has(user._id) &&
+          user.name.toLowerCase().includes(q),
       )
     : [];
 
@@ -113,20 +115,20 @@ export default function UserList({
               No conversations found
             </p>
           ) : (
-            filteredConversations.map((conv: any) =>
-              conv.participants
-                .filter((part: any) => part._id.toString() !== userId)
-                .map((part: any) => (
+            filteredConversations.map((conversation) =>
+              conversation.participants
+                .filter((participant) => participant._id !== userId)
+                .map((participant) => (
                   <User
-                    key={part._id}
-                    name={part.name}
-                    email={part.email}
-                    emoji={part.emoji}
-                    conversationId={conv._id.toString()}
+                    key={participant._id}
+                    name={participant.name}
+                    email={participant.email}
+                    emoji={participant.emoji}
+                    conversationId={conversation._id}
                     currentUserId={userId}
-                    receiverName={part.name}
-                    isOnline={onlineUsers.has(part._id.toString())}
-                    isActive={conv._id.toString() === activeConversationId}
+                    receiverName={participant.name}
+                    isOnline={onlineUsers.has(participant._id)}
+                    isActive={conversation._id === activeConversationId}
                   />
                 )),
             )
@@ -144,16 +146,16 @@ export default function UserList({
                   No users match your search
                 </p>
               ) : (
-                filteredUsers.map((u: any) => (
+                filteredUsers.map((user) => (
                   <User
-                    key={u._id}
-                    name={u.name}
-                    email={u.email}
-                    emoji={u.emoji}
-                    userId={u._id.toString()}
+                    key={user._id}
+                    name={user.name}
+                    email={user.email}
+                    emoji={user.emoji}
+                    userId={user._id}
                     currentUserId={userId}
-                    receiverName={u.name}
-                    isOnline={onlineUsers.has(u._id.toString())}
+                    receiverName={user.name}
+                    isOnline={onlineUsers.has(user._id)}
                   />
                 ))
               )}

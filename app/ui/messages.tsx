@@ -3,13 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import Message from "./message";
 import { getDate } from "@/lib/extractTimestamp";
-
-export type SerializableMessage = {
-  _id: string;
-  sender: string;
-  message: string;
-  createdAt: string;
-};
+import type { SerializableMessage } from "@/lib/types";
 
 type LocalMessageDetail = {
   conversationId?: string;

@@ -3,14 +3,7 @@ import connectDB from "@/lib/db/db";
 import User from "@/lib/db/models/userModel";
 import { cookies } from "next/headers";
 import jwt from "jsonwebtoken";
-import { serializeData } from "@/lib/serialize";
-
-type SerializedUser = {
-    _id: string;
-    name: string;
-    email: string;
-    emoji: string;
-};
+import type { UserSummary } from "@/lib/types";
 
 export async function getCurrentUserId(): Promise<string | null> {
     const cookieStore = await cookies();
@@ -29,15 +22,27 @@ export async function getCurrentUserId(): Promise<string | null> {
     }
 }
 
-export async function fetchUsers(): Promise<SerializedUser[]> {
+export async function fetchUsers(): Promise<UserSummary[]> {
     await connectDB();
     const users = await User.find().select('-password').lean();
-    return serializeData<SerializedUser[]>(users);
+    return users.map((user) => ({
+        _id: user._id.toString(),
+        name: user.name,
+        email: user.email,
+        emoji: user.emoji,
+    }));
 }
 
-export async function getUserById(id: string): Promise<SerializedUser | null> {
+export async function getUserById(id: string): Promise<UserSummary | null> {
     await connectDB();
     const user = await User.findById(id).select('-password').lean();
-    return serializeData<SerializedUser | null>(user);
+    if (!user) return null;
+
+    return {
+        _id: user._id.toString(),
+        name: user.name,
+        email: user.email,
+        emoji: user.emoji,
+    };
 }
 

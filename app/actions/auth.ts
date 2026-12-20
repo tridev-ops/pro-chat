@@ -13,18 +13,16 @@ export type ActionResponse = {
   error?: string;
 };
 
-export type formData = {
-  name?: string;
+export type SignupFormData = {
+  name: string;
   email: string;
   password: string;
   emoji?: string;
 }
 
-export async function signup(form: formData): Promise<ActionResponse> {
-  const name = form.name as string;
-  const email = form.email as string;
-  const password = form.password as string;
-  const emoji = form.emoji as string;
+export async function signup(form: SignupFormData): Promise<ActionResponse> {
+  const { name, email, password } = form;
+  const emoji = form.emoji ?? "😀";
 
   if (!name || !email || !password) {
     return { success: false, error: "All fields are required" };
@@ -67,8 +65,7 @@ export async function signup(form: formData): Promise<ActionResponse> {
 }
 
 export async function login(form: { email: string; password: string }): Promise<ActionResponse> {
-  const email = form.email as string;
-  const password = form.password as string;
+  const { email, password } = form;
 
   if (!email || !password) {
     return { success: false, error: "All fields are required" };
