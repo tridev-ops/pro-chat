@@ -3,7 +3,7 @@ import { useState, type ChangeEvent, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { login } from "@/actions/auth";
-import Title from "@/ui/title"
+import Title from "@/ui/Title"
 
 export default function LoginForm() {
   const router = useRouter();

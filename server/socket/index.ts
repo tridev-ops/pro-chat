@@ -17,14 +17,23 @@ type ChatMessage = {
   createdAt?: string;
 };
 
+type TypingEvent = {
+  conversationId: string;
+  sender: string;
+  receiverName: string;
+  isTyping: boolean;
+};
+
 type ClientToServerEvents = {
   "set user": (user: Pick<User, "name" | "userId">) => void;
   "chat message": (message: ChatMessage) => void;
+  "typing": (event: TypingEvent) => void;
 };
 
 type ServerToClientEvents = {
   "users-online": (userIds: string[]) => void;
   "chat message": (message: ChatMessage & { senderName: string }) => void;
+  "typing": (event: TypingEvent) => void;
 };
 
 export function initializeSocketServer(server: HttpServer): void {
@@ -76,6 +85,16 @@ export function initializeSocketServer(server: HttpServer): void {
       void persistMessage(message).catch((error: unknown) => {
         console.error("Error saving message:", error);
       });
+    });
+
+    socket.on("typing", (event) => {
+      const receiver = [...usersBySocketId.values()].find(
+        (user) => user.name === event.receiverName
+      );
+
+      if (receiver) {
+        io.to(receiver.socketId).emit("typing", event);
+      }
     });
 
     socket.on("disconnect", () => {

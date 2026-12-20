@@ -1,11 +1,11 @@
 "use client";
 import { useState, useEffect, useCallback } from "react";
-import Search from "./search";
-import User from "./user";
+import Search from "./Search";
+import User from "./User";
 import { logout } from "@/actions/auth";
 import { fetchUsers } from "@/actions/users";
 import { fetchConversations } from "@/actions/conversations";
-import Title from "./title";
+import Title from "./Title";
 import type { ConversationSummary, UserSummary } from "@/lib/types";
 
 export default function UserList({

@@ -1,5 +1,5 @@
 'use client'
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import socket from "@/lib/socketClient";
 
 export default function MessageForm({ conversationId, sender, receiverName }: { conversationId?: string; sender?: string; receiverName?: string }) {
@@ -9,11 +9,47 @@ export default function MessageForm({ conversationId, sender, receiverName }: { 
         sender: sender || "",
         receiverName: receiverName || "",
     });
-    const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-        setForm({
-            ...form,
-            message: e.target.value
+    const typingTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+    const emitTyping = useCallback((isTyping: boolean) => {
+        if (!socket) return;
+
+        socket.emit("typing", {
+            conversationId: form.conversationId,
+            sender: form.sender,
+            receiverName: form.receiverName,
+            isTyping,
         });
+    }, [form.conversationId, form.receiverName, form.sender]);
+
+    useEffect(() => {
+        return () => {
+            if (typingTimerRef.current) {
+                clearTimeout(typingTimerRef.current);
+            }
+            emitTyping(false);
+        };
+    }, [emitTyping]);
+
+    const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        setForm((previous) => ({
+            ...previous,
+            message: e.target.value
+        }));
+
+        if (e.target.value.length > 0) {
+            emitTyping(true);
+            if (typingTimerRef.current) {
+                clearTimeout(typingTimerRef.current);
+            }
+            typingTimerRef.current = setTimeout(() => emitTyping(false), 1000);
+        } else {
+            if (typingTimerRef.current) {
+                clearTimeout(typingTimerRef.current);
+                typingTimerRef.current = null;
+            }
+            emitTyping(false);
+        }
     };
 
     const handleSubmit = async (e: React.FormEvent) => {
@@ -34,6 +70,11 @@ export default function MessageForm({ conversationId, sender, receiverName }: { 
                 detail: messageObj,
             })
         );
+        if (typingTimerRef.current) {
+            clearTimeout(typingTimerRef.current);
+            typingTimerRef.current = null;
+        }
+        emitTyping(false);
         if (socket) {
             socket.emit('chat message', messageObj);
         }

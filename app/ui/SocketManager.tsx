@@ -8,7 +8,15 @@ import {
 } from "@/notification/notifications";
 
 
-export default function SocketManager({ name, userId }: { name: string; userId?: string }) {
+export default function SocketManager({
+  name,
+  userId,
+  conversationId,
+}: {
+  name: string;
+  userId?: string;
+  conversationId?: string;
+}) {
   useEffect(() => {
     if (!name) return;
 
@@ -38,12 +46,25 @@ export default function SocketManager({ name, userId }: { name: string; userId?:
     requestNotificationPermission();
 
     const handleMessage = (payload: {
+      conversationId?: string;
       message?: string;
       sender?: string;
       senderName?: string;
+      clientMessageId?: string;
+      createdAt?: string;
     }) => {
       const senderName = String(payload.senderName ?? payload.sender ?? "");
       const message = String(payload.message ?? "");
+      const isActiveConversation =
+        Boolean(conversationId) &&
+        payload.conversationId === conversationId;
+
+      if (isActiveConversation) {
+        window.dispatchEvent(
+          new CustomEvent("local:chat-message", { detail: payload })
+        );
+        return;
+      }
 
       toast.info(`New message from ${senderName}: ${message}`);
       showDesktopNotification(`Message from ${senderName}`, message);
@@ -56,7 +77,7 @@ export default function SocketManager({ name, userId }: { name: string; userId?:
       s.off("connect", onConnect);
       s.off("users-online", onOnlineUsers);
     };
-  }, [name, userId]);
+  }, [name, userId, conversationId]);
 
   return null;
 }

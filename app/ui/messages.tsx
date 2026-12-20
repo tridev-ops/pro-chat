@@ -1,9 +1,11 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import Message from "./message";
+import Message from "./Message";
 import { getDate } from "@/lib/extractTimestamp";
 import type { SerializableMessage } from "@/lib/types";
+import TypingIndicator from "./TypingIndicator";
+import socket from "@/lib/socketClient";
 
 type LocalMessageDetail = {
   conversationId?: string;
@@ -51,7 +53,49 @@ export default function Messages({
   const [messages, setMessages] = useState<SerializableMessage[]>(() =>
     initialMessages.map(normalizeMessage)
   );
+  const [isReceiverTyping, setIsReceiverTyping] = useState(false);
   const bottomRef = useRef<HTMLDivElement>(null);
+  const typingTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    if (!socket || !conversationId) return;
+    const s = socket;
+
+    const handleTyping = (event: {
+      conversationId: string;
+      sender: string;
+      isTyping: boolean;
+    }) => {
+      if (
+        event.conversationId !== conversationId ||
+        event.sender === currentUserId
+      ) {
+        return;
+      }
+
+      if (typingTimeoutRef.current) {
+        clearTimeout(typingTimeoutRef.current);
+        typingTimeoutRef.current = null;
+      }
+
+      setIsReceiverTyping(event.isTyping);
+
+      if (event.isTyping) {
+        typingTimeoutRef.current = setTimeout(() => {
+          setIsReceiverTyping(false);
+        }, 1500);
+      }
+    };
+
+    s.on("typing", handleTyping);
+
+    return () => {
+      s.off("typing", handleTyping);
+      if (typingTimeoutRef.current) {
+        clearTimeout(typingTimeoutRef.current);
+      }
+    };
+  }, [conversationId, currentUserId]);
 
   useEffect(() => {
     if (!conversationId) return;
@@ -80,7 +124,7 @@ export default function Messages({
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [messages]);
+  }, [messages, isReceiverTyping]);
 
   let lastDate = "";
 
@@ -113,6 +157,12 @@ export default function Messages({
             </React.Fragment>
           );
         })
+      )}
+
+      {isReceiverTyping && (
+        <div className="h-12 w-12 p-4 m-4 bg-surface-subtle rounded-lg self-start">
+          <TypingIndicator />
+        </div>
       )}
       <div ref={bottomRef} />
     </div>

@@ -1,5 +1,5 @@
 import MessageForm from "@/ui/MessageForm";
-import Messages from "@/ui/messages";
+import Messages from "@/ui/Messages";
 import Link from "next/link";
 import {
   fetchUsers,
@@ -41,6 +41,7 @@ export default async function ConversationPage({
         <SocketManager
           name={socketDisplayName}
           userId={currentUserId}
+          conversationId={undefined}
         />
 
         <aside className="flex w-full md:w-64 shrink-0 flex-col border-r border-border bg-surface-subtle">
@@ -75,6 +76,7 @@ export default async function ConversationPage({
       <SocketManager
         name={socketDisplayName}
         userId={currentUserId ?? undefined}
+        conversationId={conversationId}
       />
 
       <aside className="hidden md:flex w-80 shrink-0 flex-col border-r border-border bg-surface-subtle">
@@ -125,6 +127,11 @@ export default async function ConversationPage({
           conversationId={conversationId}
           currentUserId={currentUserId}
         />
+
+        {/* <div className="h-12 w-12 p-4 my-4 mx-12 bg-surface-subtle rounded-lg float-left">
+          <TypingIndicator />
+        </div> */}
+
         <div className="shrink-0">
           <MessageForm
             key={conversationId}

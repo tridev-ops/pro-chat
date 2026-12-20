@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { signup } from "@/actions/auth";
 import emojis from "@/data/emoji.json";
-import Title from "@/ui/title";
+import Title from "@/ui/Title";
 
 export default function SignUpForm() {
   const router = useRouter();
