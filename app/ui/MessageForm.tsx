@@ -85,11 +85,11 @@ export default function MessageForm({ conversationId, sender, receiverName }: { 
     }
 
     return (
-        <form onSubmit={handleSubmit} className="flex py-4 px-12 sm:px-8 justify-center bg-surface border-t-2 border-border">
-            <input type="text" name="message" onChange={handleChange} value={form.message} className="flex-1 border border-border py-3 px-4 bg-surface text-text-primary rounded-full focus-within:outline-none focus-within:ring-2 focus-within:ring-accent focus-within:ring-offset-2 focus-within:ring-offset-surface"
+        <form onSubmit={handleSubmit} className="flex w-full items-center gap-2 py-3 px-3 sm:px-5 md:px-8 justify-center bg-surface border-t border-border">
+            <input type="text" name="message" onChange={handleChange} value={form.message} className="min-w-0 flex-1 border border-border py-3 px-4 bg-surface text-text-primary rounded-full focus-within:outline-none focus-within:ring-2 focus-within:ring-accent focus-within:ring-offset-2 focus-within:ring-offset-surface"
                 placeholder="Enter your message..."
             />
-            <button type="submit" className="flex justify-center items-center bg-accent hover:bg-accent-hover text-surface p-4 mx-2 rounded-full transition-colors" title="Send">
+            <button type="submit" className="flex shrink-0 justify-center items-center bg-accent hover:bg-accent-hover text-surface p-3 rounded-full transition-colors" title="Send">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <line x1="22" x2="11" y1="2" y2="13" />
                     <polygon points="22 2 15 22 11 13 2 9 22 2" />

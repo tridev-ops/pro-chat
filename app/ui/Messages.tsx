@@ -129,7 +129,7 @@ export default function Messages({
   let lastDate = "";
 
   return (
-    <div className="flex flex-1 flex-col p-8 min-h-0 overflow-y-auto">
+    <div className="flex flex-1 flex-col min-h-0 overflow-y-auto px-3 py-4 sm:px-4 md:px-6 lg:p-8">
       {messages.length === 0 ? (
         <div className="flex flex-1 flex-col h-20 items-center justify-center">
           <p className="text-text-secondary">No messages found</p>
@@ -143,7 +143,7 @@ export default function Messages({
           return (
             <React.Fragment key={message._id}>
               {showHeader && (
-                <p className="text-center my-4 text-sm text-text-secondary">
+                <p className="text-center my-3 sm:my-4 text-sm text-text-secondary">
                   {currentDate}
                 </p>
               )}
@@ -160,7 +160,7 @@ export default function Messages({
       )}
 
       {isReceiverTyping && (
-        <div className="h-12 w-12 p-4 m-4 bg-surface-subtle rounded-lg self-start">
+        <div className="h-12 w-12 p-4 mx-1 my-2 sm:mx-2 md:mx-4 bg-surface-subtle rounded-lg self-start">
           <TypingIndicator />
         </div>
       )}

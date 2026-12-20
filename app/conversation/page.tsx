@@ -37,7 +37,7 @@ export default async function ConversationPage({
 
   if (!conversationId) {
     return (
-      <div className="flex h-screen overflow-hidden bg-surface-subtle">
+      <div className="flex h-dvh overflow-hidden bg-surface-subtle">
         <SocketManager
           name={socketDisplayName}
           userId={currentUserId}
@@ -72,14 +72,14 @@ export default async function ConversationPage({
   const receiverId = receiver?._id;
 
   return (
-    <div className="flex h-screen overflow-hidden bg-surface-subtle">
+    <div className="flex h-dvh overflow-hidden bg-surface-subtle">
       <SocketManager
         name={socketDisplayName}
         userId={currentUserId ?? undefined}
         conversationId={conversationId}
       />
 
-      <aside className="hidden md:flex w-80 shrink-0 flex-col border-r border-border bg-surface-subtle">
+      <aside className="hidden md:flex w-72 lg:w-80 shrink-0 flex-col border-r border-border bg-surface-subtle">
         <UserList
           userId={currentUserId}
           conversations={conversationsData}
@@ -89,10 +89,10 @@ export default async function ConversationPage({
       </aside>
 
       <main className="flex flex-1 flex-col min-w-0 min-h-0 bg-surface">
-        <div className="shrink-0 flex items-center w-full h-14 bg-surface border-b-2 border-border">
+        <div className="shrink-0 flex items-center gap-2 w-full min-h-14 px-3 sm:px-4 md:px-5 bg-surface border-b border-border">
           <Link
             href="/"
-            className="md:hidden cursor-pointer px-4 text-text-secondary hover:text-text-primary transition-colors"
+            className="md:hidden shrink-0 p-1 text-text-secondary hover:text-text-primary transition-colors"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -116,7 +116,7 @@ export default async function ConversationPage({
             receiverEmoji={receiverEmoji}
           />
 
-          <p className="ml-auto mr-4 text-xs text-text-secondary font-monowwwwww">
+          <p className="hidden sm:block ml-auto max-w-[40%] truncate text-right text-xs text-text-secondary">
             {receiverEmail || "user@prochat.app"}
           </p>
         </div>
@@ -127,10 +127,6 @@ export default async function ConversationPage({
           conversationId={conversationId}
           currentUserId={currentUserId}
         />
-
-        {/* <div className="h-12 w-12 p-4 my-4 mx-12 bg-surface-subtle rounded-lg float-left">
-          <TypingIndicator />
-        </div> */}
 
         <div className="shrink-0">
           <MessageForm

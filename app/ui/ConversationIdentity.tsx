@@ -25,25 +25,22 @@ export default function ConversationIdentity({
   }, [receiverId]);
 
   return (
-    <>
-      <div className="relative">
-        <EmojiAvatar emoji={receiverEmoji || "😀"} size="text-2xl ml-4" />
+    <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+      <div className="relative shrink-0">
+        <EmojiAvatar emoji={receiverEmoji || "😀"} size="text-2xl" />
         {isOnline && (
           <span className="absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-online border-2 border-surface rounded-full" />
         )}
       </div>
 
-      <div className="flex flex-col ml-4">
-        <h1 className="text-center text-lg font-semibold text-text-primary">
-          {receiverEmoji && (
-            <span className="mr-2">{decodeURIComponent(receiverEmoji)}</span>
-          )}
+      <div className="flex min-w-0 flex-col">
+        <h1 className="truncate text-base sm:text-lg font-semibold text-text-primary">
           {receiverName || "Conversation"}
         </h1>
         <p className="text-xs text-text-secondary">
           {isOnline ? "Online" : "Offline"}
         </p>
       </div>
-    </>
+    </div>
   );
 }

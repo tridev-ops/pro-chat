@@ -105,7 +105,7 @@ export default function UserList({
         </div>
       </div>
 
-      <div className="flex-1 bg-surface-subtle p-4 flex flex-col gap-6 overflow-y-auto">
+      <div className="flex-1 bg-surface-subtle p-3 sm:p-4 flex flex-col gap-4 sm:gap-6 overflow-y-auto">
         <h2 className="text-md font-semibold ml-2 text-text-secondary">
           Conversations
         </h2>
